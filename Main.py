@@ -18,9 +18,9 @@ cases = rd.read_general_data_cases(rd.GENERAL_DATA_PATH) #List with one dict per
 
 DAYS=["24/06/2026","21/09/2026","22/09/2026"] #choosen days to run code. 
 
-RUN_MODEL       = False # if True, model is run. 
-PLOT_CASES      = False #if True, plots for each case and day are made from the Excel files
-PLOT_COMPARISON = False #if True, profit and market allocation for all cases are plotted
+RUN_MODEL       = True # if True, model is run. 
+PLOT_CASES      = True #if True, plots for each case and day are made from the Excel files
+PLOT_COMPARISON = True #if True, profit and market allocation for all cases are plotted
 
 RUN_SENSITIVITY = True #if True, the sensitivity analysis on Case 4 is run
 PLOT_SENSITIVITY= True
@@ -91,12 +91,12 @@ if PLOT_CASES:
         for case in cases:
             excel_path = result_path(rd.RESULTS_FOLDER, DAY, case["name"])
 
-            pr.plot_power_limits(excel_path, DAY, case)
+            #pr.plot_power_limits(excel_path, DAY, case)
             pr.plot_soc_limits(excel_path, DAY, case)
             pr.plot_soc_dual_value(excel_path, DAY, case)
 
             pr.plot_power_dispatch(excel_path, DAY, case)
-            pr.plot_dispatch_and_soc(excel_path, DAY, case)
+            #pr.plot_dispatch_and_soc(excel_path, DAY, case)
 
             if case["FCRN_included"] and case["FCRD_included"]: 
                 pr.plot_upward_values(excel_path, DAY, case, show_price = True)
@@ -118,9 +118,9 @@ if PLOT_COMPARISON:
 
     pr.plot_profit_allocation(paths, DAYS, case_names)
 
-    pr.plot_market_allocation(paths, DAYS, select_cases(["Case 1"]))
-    pr.plot_market_allocation(paths, DAYS, select_cases(["Case 1", "Case 2"]))
-    pr.plot_market_allocation(paths, DAYS, select_cases(["Case 1", "Case 3"]))
+    #pr.plot_market_allocation(paths, DAYS, select_cases(["Case 1"]))
+    #pr.plot_market_allocation(paths, DAYS, select_cases(["Case 1", "Case 2"]))
+    #pr.plot_market_allocation(paths, DAYS, select_cases(["Case 1", "Case 3"]))
     pr.plot_market_allocation(paths, DAYS, select_cases(["Case 1", "Case 2", "Case 3", "Case 4"]))
 
 
@@ -200,4 +200,4 @@ if PLOT_SENSITIVITY:
     sens_cases = [dict(case_4, name=short) for short in sens]   #copy of Case 4 with the short name. Total 8 dictonaries. 
 
     pr.plot_market_allocation(paths, DAYS, sens_cases, rot=90) #rot=90, rotate bar lables. 
-    pr.plot_profit_allocation(paths, DAYS, list(sens.keys()), rot=90)
+    #pr.plot_profit_allocation(paths, DAYS, list(sens.keys()), rot=90)

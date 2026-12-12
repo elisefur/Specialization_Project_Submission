@@ -1,7 +1,4 @@
-import pyomo.environ as pyo
-from pyomo.opt import SolverFactory
 import pandas as pd
-import matplotlib.pyplot as plt
 import csv
 import os
 
@@ -10,9 +7,9 @@ import os
 #------------
 #File paths 
 #-------------
-FOLDER = os.path.dirname(os.path.abspath(__file__)) #The folder this file is in ("New structure")
-INPUT_FOLDER = os.path.join(FOLDER, "Input")        #New structure/Input
-RESULTS_FOLDER = os.path.join(FOLDER, "Results")    #New structure/Results¨
+FOLDER = os.path.dirname(os.path.abspath(__file__)) #The folder this file is in ("Specialization_Project_Submission")
+INPUT_FOLDER = os.path.join(FOLDER, "Input")        #Specialization_Project_Submission/Input
+RESULTS_FOLDER = os.path.join(FOLDER, "Results")    #Specialization_Project_Submission/Results
 
 GENERAL_DATA_PATH = os.path.join(INPUT_FOLDER, "General_data.xlsx")
 DA_DATA_PATH = os.path.join(INPUT_FOLDER, "Day_ahead_prices_okt2025_okt2026.csv")#Given per quarter (from october 2025 to october 2026)
