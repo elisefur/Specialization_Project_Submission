@@ -26,6 +26,8 @@ RUN_SENSITIVITY = True #if True, the sensitivity analysis on Case 4 is run
 PLOT_SENSITIVITY= True
 SENS_FOLDER = os.path.join(rd.FOLDER, "Sensitivity Analysis") #The folder the sensitivity-analysis results are saved in. 
 
+os.makedirs(rd.RESULTS_FOLDER, exist_ok=True) #Creates the folders if they do not exist
+os.makedirs(SENS_FOLDER, exist_ok=True)
 
 
 """
