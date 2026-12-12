@@ -93,12 +93,10 @@ if PLOT_CASES:
         for case in cases:
             excel_path = result_path(rd.RESULTS_FOLDER, DAY, case["name"])
 
-            #pr.plot_power_limits(excel_path, DAY, case)
             pr.plot_soc_limits(excel_path, DAY, case)
             pr.plot_soc_dual_value(excel_path, DAY, case)
 
             pr.plot_power_dispatch(excel_path, DAY, case)
-            #pr.plot_dispatch_and_soc(excel_path, DAY, case)
 
             if case["FCRN_included"] and case["FCRD_included"]: 
                 pr.plot_upward_values(excel_path, DAY, case, show_price = True)
@@ -120,9 +118,6 @@ if PLOT_COMPARISON:
 
     pr.plot_profit_allocation(paths, DAYS, case_names)
 
-    #pr.plot_market_allocation(paths, DAYS, select_cases(["Case 1"]))
-    #pr.plot_market_allocation(paths, DAYS, select_cases(["Case 1", "Case 2"]))
-    #pr.plot_market_allocation(paths, DAYS, select_cases(["Case 1", "Case 3"]))
     pr.plot_market_allocation(paths, DAYS, select_cases(["Case 1", "Case 2", "Case 3", "Case 4"]))
 
 
