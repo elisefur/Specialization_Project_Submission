@@ -135,11 +135,14 @@ def find_simulation_days(DA_df, FCRN_df, FCRD_df):
         "FCRD_min_volume": FCRD_day["FCRD_Volume_Up"].min(),  #Lowest FCR-D up volume
     })
 
+    print("All days: ", len(daily))
 
     # Keep only days where FCR-D up is procured in all hours
     daily = daily[daily["FCRD_min_volume"] > 0] #adding after so we remove all days where this is not true. 
+    print("Days with FCR-D up in all hours:", len(daily))
 
     daily= daily[daily["DA_min"] > 0] #keeping only the days with positive price values. 
+    print("Days with FCR-D up in all hours and postive DA-prices :", len(daily))
 
     columns = ["DA_spread", "FCRN_mean", "FCRD_mean"] #The three markets
     days = daily[columns]
